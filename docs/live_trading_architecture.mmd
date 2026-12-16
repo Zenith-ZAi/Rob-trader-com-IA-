@@ -1,5 +1,6 @@
 flowchart TB
-    OP[Operador / API / Worker] --> AUTH[JWT + RBAC + Rate Limit planejado]
+    OP[Operador / API / Worker] --> UI[Frontend React / Vite\nDashboard + Login + ExchangeMenu]
+    UI --> AUTH[JWT + RBAC + Rate Limit planejado]
     AUTH --> CMD[CoreCommandManager\nsync / analyze / label]
     AUTH --> LIFE[FastAPI lifespan\nhealthz / metrics / control]
     LIFE --> TM[TradingManager\ncomposição e ciclo de vida]

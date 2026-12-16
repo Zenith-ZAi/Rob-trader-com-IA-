@@ -1,0 +1,55 @@
+flowchart TD
+    subgraph UI["Frontend — React + Vite"]
+        MAIN["main.jsx\nAuthProvider"]
+        APP["App.jsx\nLogin ou Dashboard"]
+        LOGIN["Login.jsx"]
+        DASH["Dashboard.jsx"]
+        COMPONENTS["Components\nHeader • Sidebar • MainContent • Card"]
+        EXCHANGE["ExchangeMenu.jsx"]
+        AUTH["AuthContext.jsx\npersistência em localStorage"]
+        AXIOS["axiosConfig.js\nAuthorization Bearer"]
+        SERVICE["exchangeService.js\ncontratos HTTP de exchanges"]
+        CSS["CSS modular\ntema responsivo"]
+
+        MAIN --> APP
+        APP --> LOGIN
+        APP --> DASH
+        LOGIN --> AUTH
+        DASH --> COMPONENTS
+        DASH --> EXCHANGE
+        EXCHANGE --> SERVICE
+        SERVICE --> AXIOS
+        AUTH --> AXIOS
+        APP --> CSS
+    end
+
+    subgraph BACK["Backend — FastAPI"]
+        CORS["CORS + Rate Limit"]
+        TOKEN["POST /token\nOAuth2 password form"]
+        USERS["GET /users/me"]
+        OPERATIONS["Operations API"]
+        MARKET["Market API"]
+        ENGINES["Engines API"]
+        HEALTH["Health API"]
+    end
+
+    AXIOS -. "VITE_API_BASE_URL\n/dev /api proxy" .-> CORS
+    CORS --> TOKEN
+    CORS --> USERS
+    CORS --> OPERATIONS
+    CORS --> MARKET
+    CORS --> ENGINES
+    CORS --> HEALTH
+
+    subgraph STATUS["Estado da integração"]
+        READY["Autenticação / token alinhada ao backend"]
+        PENDING["Endpoints de exchange ainda não publicados no backend"]
+    end
+
+    AUTH -. "integrado" .-> READY
+    SERVICE -. "contratos pendentes" .-> PENDING
+
+    classDef ready fill:#dcfce7,stroke:#15803d,color:#052e16;
+    classDef pending fill:#fef3c7,stroke:#b45309,color:#451a03;
+    class READY ready;
+    class PENDING pending;
